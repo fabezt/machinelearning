@@ -1,0 +1,43 @@
+# Reminder this project is still under development
+
+# Trying to Predict a Random Experiment Using the Law of Large Numbers
+
+## What is this even about?
+
+I tried to determine whether randomness actually exists by utilizing Markov chains and an experiment that, at first glance, seems completely random.
+
+To make the experiment easier to manage and prevent it from becoming complex, I limited it to 10 integers [1;2;3...10]
+
+For it to work you need to think of 2 numbers 1 will you enter in the input the other will the programm guess.
+
+## 1. Thought
+
+In order to find some correlation between the numbers, I thought that they might follow a special algorithm.
+For example, if the first number was 1, the next number could be 3, as it is the next odd number.
+For the program to recognize a pattern, I created a .json file containing multiple combinations.
+
+### 1. Problem
+When there is no previous guess, there is no way to make a prediction other than choosing a number at random.
+
+### Conclusion of 1. Problem
+For now, we have to ignore the first input. After adding a simple Python script that stores all previous guesses in a .json file, I could start analyzing the behavior.
+
+### Execution of the Sorting Layer
+First, I split the numbers into two groups: even and odd. These groups are then further separated into ascending or descending sequences based on the previous inputs.
+For example, if the first input is 2 and the second input is 3, the sequence is ascending. Therefore, the probability of the next number being 4 should have a higher weight than the probability of it being any other number.
+To achieve this, I declared global values for each weight, including the features used in the first layer: odd, even, ascending, and descending.
+The idea behind this is that the higher the weight of a particular feature in a sequence, the more likely the next input is to follow that feature's pattern.
+To be fair, this does not apply to truly random number selections, but it can be  useful for recognizing patterns in a sequence.
+
+### Checking Combinations
+Next i wrote a short code that check if the previous number sequence match any know combination. While this does not 100% tells us which number follows it is defenitly usful to give a weight to each number.
+
+### 2. Thought
+Previously we watched as each number had the same probability to come after another number. Obviously, this is not true. Example given: after the number 1, 10 and 2 are more likely to follow because of ascending and descending.
+Or 3 and 9, as those are the next odd numbers. So those should have a different weight than, for example, 4 or 6.
+
+## 2. Problem
+If we really want to recognize a pattern, only giving the nearest numbers a weight would be wrong. We would need to give every number a custom weight coming from the previouse number sequence, which should ideally be backed up by many combination sequences. 
+
+### Conclusion of the 2. Problem
+Not every number is as likley to come after an other number but to correctly predict this we would need a larg set of data to calcualte it's probility
